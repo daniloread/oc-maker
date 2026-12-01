@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OC Maker — Criador de Personagens</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra Superior -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">OC</div>
+        <div class="brand-text">
+          <span class="brand-title">OC Maker</span>
+          <span class="brand-sub">Crie sua própria OC!</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions" id="phase1-actions">
+        <button type="button" class="icon-btn" id="btn-random" title="Aleatório" aria-label="Personagem aleatório">
+          <span>🎲</span><span class="btn-label">Aleatório</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-undo" title="Desfazer" aria-label="Desfazer">
+          <span>↩️</span><span class="btn-label">Desfazer</span>
+        </button>
+        <button type="button" class="icon-btn gallery-toggle-btn" id="btn-open-gallery" title="Galeria de OCs" aria-label="Abrir Galeria">
+          <span>⭐</span><span class="btn-label">Galeria</span>
+        </button>
+        <button type="button" class="primary-btn" id="btn-to-poses">
+          <span>Poses</span><span>➡️</span>
+        </button>
+      </div>
+
+      <div class="topbar-actions hidden" id="phase2-actions">
+        <button type="button" class="icon-btn" id="btn-back-edit">
+          <span>⬅️</span><span>Editar</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-post-gallery">
+          <span>⭐</span><span class="btn-label">Postar</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-download-svg" title="Baixar SVG">
+          <span>📐</span><span class="btn-label">SVG</span>
+        </button>
+        <button type="button" class="primary-btn" id="btn-download-png">
+          <span>⬇️</span><span>PNG</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal -->
+    <div class="workspace">
+      <!-- Rail Esquerdo (Desktop >= 960px) -->
+      <aside class="desktop-cat-rail" id="desktop-cat-rail" aria-label="Categorias"></aside>
+
+      <!-- Palco Central do Personagem -->
+      <main class="stage-column">
+        <section class="stage-card" id="stage-card">
+          <div class="shape-tip-pill" id="shape-tip-pill">
+            <span class="tip-dot"></span>
+            <span id="shape-tip-text">⚪ Rosto Redondo: Bonzinho e Amigável</span>
+          </div>
+
+          <div class="angle-rail" id="angle-rail" aria-label="Ângulos de visualização">
+            <button type="button" class="angle-btn active" data-angle="front" title="Frente">
+              <span class="angle-cube">▣</span><span>Frente</span>
+            </button>
+            <button type="button" class="angle-btn" data-angle="left" title="Lado Esquerdo">
+              <span class="angle-cube">◧</span><span>Lado Esq.</span>
+            </button>
+            <button type="button" class="angle-btn" data-angle="right" title="Lado Direito">
+              <span class="angle-cube">◨</span><span>Lado Dir.</span>
+            </button>
+            <button type="button" class="angle-btn" data-angle="back" title="Costas">
+              <span class="angle-cube">▢</span><span>Costas</span>
+            </button>
+            <button type="button" class="angle-reset-btn" id="btn-reset-view" title="Resetar visualização" aria-label="Resetar visualização">↻</button>
+          </div>
+
+          <div class="stage-viewport" id="stage-viewport">
+            <div class="stage-floor"></div>
+            <svg id="character-svg" viewBox="0 0 320 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Personagem criado"></svg>
+          </div>
+
+          <div class="zoom-bar" id="zoom-bar">
+            <button type="button" class="zoom-step" id="btn-zoom-out" aria-label="Diminuir zoom">−</button>
+            <input type="range" id="zoom-slider" min="0.7" max="1.9" step="0.05" value="1" aria-label="Controle de zoom" />
+            <button type="button" class="zoom-step" id="btn-zoom-in" aria-label="Aumentar zoom">+</button>
+          </div>
+        </section>
+
+        <div class="stage-footer-bar">
+          <button type="button" class="post-cta-btn" id="btn-post-desktop">
+            <span>✦</span><span>Postar na Galeria!</span>
+          </button>
+          <div class="designer-hint" id="designer-hint">
+            Dica: experimente misturar formas redondas, quadradas e triangulares!
+          </div>
+        </div>
+      </main>
+
+      <!-- Painel Direito: Customização (Fase 1) e Poses (Fase 2) -->
+      <aside class="inspector-column">
+        <!-- Fase 1: Opções + Cores -->
+        <div class="editor-sheet" id="phase1-panel">
+          <!-- Barra de Categorias Mobile + Botão Cor -->
+          <div class="mobile-sheet-bar">
+            <div class="mobile-cat-strip" id="mobile-cat-strip"></div>
+            <button type="button" class="mobile-color-toggle" id="btn-mobile-color-toggle">
+              <span class="color-dot" id="mobile-color-dot"></span>
+              <span>Cor</span>
+            </button>
+          </div>
+
+          <div class="inspector-scroll">
+            <!-- Seção de Opções -->
+            <section class="options-pane" id="options-pane">
+              <div class="pane-header">
+                <h2 id="active-cat-title">Formato de Rosto</h2>
+                <button type="button" class="sync-skin-btn hidden" id="btn-sync-skin" title="Usar mesma cor do corpo">
+                  Igual ao corpo
+                </button>
+              </div>
+              <div class="options-grid" id="options-grid"></div>
+            </section>
+
+            <!-- Seção de Cores -->
+            <section class="color-pane" id="color-pane">
+              <div class="pane-header">
+                <h2>Cores e Tons</h2>
+                <span class="active-color-pill" id="active-color-pill">#F4F4F8</span>
+              </div>
+
+              <div class="color-tabs" role="tablist">
+                <button type="button" class="color-tab active" data-cmode="wheel">Roda</button>
+                <button type="button" class="color-tab" data-cmode="codes">RGB / CMYK / Hex</button>
+                <button type="button" class="color-tab" data-cmode="table">Tabela</button>
+              </div>
+
+              <!-- Modo 1: Roda de Cores Canvas -->
+              <div class="color-mode-panel active" id="cmode-wheel">
+                <div class="wheel-layout">
+                  <div class="wheel-canvas-wrap">
+                    <canvas id="color-wheel-canvas" width="156" height="156"></canvas>
+                    <div class="wheel-cursor" id="wheel-cursor"></div>
+                  </div>
+                  <div class="wheel-side">
+                    <div class="wheel-preview-row">
+                      <div class="wheel-swatch-preview" id="wheel-swatch-preview"></div>
+                      <div>
+                        <div class="wheel-hex-text" id="wheel-hex-text">#F4F4F8</div>
+                        <div class="wheel-sub-text">Toque na roda</div>
+                      </div>
+                    </div>
+                    <label class="brightness-label" for="wheel-brightness">Brilho</label>
+                    <input type="range" id="wheel-brightness" class="brightness-slider" min="15" max="100" value="96" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Modo 2: RGB / CMYK / Hex -->
+              <div class="color-mode-panel" id="cmode-codes">
+                <div class="codes-stack">
+                  <div class="code-card">
+                    <label for="input-hex">Hexadecimal</label>
+                    <input type="text" id="input-hex" maxlength="7" value="#F4F4F8" />
+                  </div>
+                  <div class="code-card">
+                    <label>RGB (0–255)</label>
+                    <div class="code-row-3">
+                      <div><span>R</span><input type="number" id="in-r" min="0" max="255" /></div>
+                      <div><span>G</span><input type="number" id="in-g" min="0" max="255" /></div>
+                      <div><span>B</span><input type="number" id="in-b" min="0" max="255" /></div>
+                    </div>
+                  </div>
+                  <div class="code-card">
+                    <label>CMYK (0–100%)</label>
+                    <div class="code-row-4">
+                      <div><span>C</span><input type="number" id="in-c" min="0" max="100" /></div>
+                      <div><span>M</span><input type="number" id="in-m" min="0" max="100" /></div>
+                      <div><span>Y</span><input type="number" id="in-y" min="0" max="100" /></div>
+                      <div><span>K</span><input type="number" id="in-k" min="0" max="100" /></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Modo 3: Tabela de Cores -->
+              <div class="color-mode-panel" id="cmode-table">
+                <div class="swatches-grid" id="swatches-grid"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Fase 2: Escolha de Poses -->
+        <div class="poses-sheet hidden" id="phase2-panel">
+          <div class="pane-header">
+            <h2>Escolha a Pose (10 Iniciais)</h2>
+          </div>
+          <div class="poses-grid" id="poses-grid"></div>
+        </div>
+      </aside>
+
+      <!-- Coluna da Galeria (Visível em Desktop largo >= 1320px ou como Drawer/Modal) -->
+      <aside class="gallery-column" id="gallery-drawer" aria-label="Galeria de OCs">
+        <div class="gallery-header">
+          <div class="gallery-title-wrap">
+            <span>★</span>
+            <h2>Galeria de OCs</h2>
+          </div>
+          <div class="gallery-header-actions">
+            <select id="gallery-sort" aria-label="Ordenar galeria">
+              <option value="recent">Mais recentes</option>
+              <option value="likes">Mais curtidas</option>
+            </select>
+            <button type="button" class="close-gallery-btn" id="btn-close-gallery" aria-label="Fechar Galeria">✕</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="character-data.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
